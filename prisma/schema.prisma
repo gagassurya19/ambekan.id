@@ -1,0 +1,52 @@
+// Connection URLs live in prisma.config.ts (Prisma ORM 7 — not in this file).
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum DataSource {
+  API
+  MANUAL
+}
+
+/// Metadata stasiun (satu per `stationUid` WAQI).
+model Station {
+  id         String     @id @default(uuid())
+  stationUid Int        @unique @map("station_uid")
+  name       String     @db.VarChar(255)
+  latitude   Float
+  longitude  Float
+  source     DataSource @default(API)
+  lastSyncAt DateTime   @default(now()) @map("last_sync_at")
+
+  aqiRecords AqiRecord[]
+
+  @@map("stations")
+}
+
+/// Deret waktu AQI per stasiun (banyak baris per `stationId`).
+model AqiRecord {
+  id         String   @id @default(uuid())
+  aqiValue   Int      @map("aqi_value")
+  category   String   @db.VarChar(50)
+  recordedAt DateTime @map("recorded_at")
+
+  stationId String  @map("station_id")
+  station   Station @relation(fields: [stationId], references: [id], onDelete: Cascade)
+
+  @@index([recordedAt])
+  @@index([stationId])
+  @@map("aqi_records")
+}
+
+model SyncLog {
+  id         Int      @id @default(autoincrement())
+  status     String   @db.VarChar(20)
+  dataCount  Int      @map("data_count")
+  executedAt DateTime @default(now()) @map("executed_at")
+
+  @@map("sync_logs")
+}
