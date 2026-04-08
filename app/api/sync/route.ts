@@ -1,7 +1,7 @@
 import type { NextRequest } from "next/server";
 
 import { assertSyncAuthorized } from "@/lib/auth/auth";
-import { prisma } from "@/lib/db/prisma";
+import { prisma } from "@/lib/prisma";
 import { syncWaqiFromApi } from "@/lib/waqi/waqi";
 
 export const maxDuration = 120;

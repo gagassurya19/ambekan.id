@@ -1,6 +1,6 @@
 "use server";
 
-import { prisma } from "@/lib/db/prisma";
+import { prisma } from "@/lib/prisma";
 import { syncWaqiFromApi } from "@/lib/waqi/waqi";
 
 export type SyncActionState =

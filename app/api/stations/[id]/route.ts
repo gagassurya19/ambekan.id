@@ -1,8 +1,8 @@
 import { DataSource } from "@prisma/client";
 import type { NextRequest } from "next/server";
 
-import { prisma } from "@/lib/db/prisma";
-import { categoryFromAqi } from "@/lib/utils/utils";
+import { prisma } from "@/lib/prisma";
+import { categoryFromAqi } from "@/lib/waqi/helpers";
 
 type RouteContext = { params: Promise<{ id: string }> };
 

@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/Card";
-import { formatAqiValue } from "@/lib/utils/utils";
+import { formatAqiValue } from "@/lib/waqi/helpers";
 
 export function SummaryCards({
   totalStations,

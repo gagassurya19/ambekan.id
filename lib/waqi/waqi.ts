@@ -3,7 +3,7 @@ import path from "path";
 
 import { DataSource, type PrismaClient } from "@prisma/client";
 
-import { categoryFromAqi } from "@/lib/utils/utils";
+import { categoryFromAqi } from "@/lib/waqi/helpers";
 import type { CleanedWaqiRow, WaqiMapBoundsItem } from "@/lib/waqi/types";
 
 const NEIGHBOR_KEYWORDS = [

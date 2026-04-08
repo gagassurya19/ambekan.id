@@ -1,9 +1,9 @@
 import { DataSource } from "@prisma/client";
 import type { NextRequest } from "next/server";
 
-import { prisma } from "@/lib/db/prisma";
+import { prisma } from "@/lib/prisma";
 import { findAllStationsWithLatestAqi } from "@/lib/waqi/station-queries";
-import { categoryFromAqi } from "@/lib/utils/utils";
+import { categoryFromAqi } from "@/lib/waqi/helpers";
 
 export async function GET() {
   const rows = await findAllStationsWithLatestAqi();

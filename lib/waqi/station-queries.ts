@@ -1,6 +1,6 @@
 import type { AqiRecord, Station } from "@prisma/client";
 
-import { prisma } from "@/lib/db/prisma";
+import { prisma } from "@/lib/prisma";
 
 const PAIR_CHUNK = 100;
 

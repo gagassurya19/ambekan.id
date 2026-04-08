@@ -1,8 +1,8 @@
 import "dotenv/config";
 import { DataSource } from "@prisma/client";
-import { prisma } from "../lib/db/prisma"; 
-// Pastikan fungsi ini ada di utils lo, kalau tidak ada, ganti dengan logika if-else manual
-import { categoryFromAqi } from "../lib/utils/utils";
+import { prisma } from "../lib/prisma"; 
+
+import { categoryFromAqi } from "../lib/waqi/helpers";
 
 const DEMO_DAYS = 30;
 

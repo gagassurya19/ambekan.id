@@ -2,9 +2,9 @@ import { MonthlyTrend } from "@/components/charts/MonthlyTrend";
 import { PieDistribution } from "@/components/charts/PieDistribution";
 import { SummaryCards } from "@/components/dashboard/SummaryCards";
 import { Card, CardTitle } from "@/components/ui/Card";
-import { prisma } from "@/lib/db/prisma";
+import { prisma } from "@/lib/prisma";
 import { findLatestAqiRecordByStationId } from "@/lib/waqi/station-queries";
-import { formatRecordedAt } from "@/lib/utils/utils";
+import { formatRecordedAt } from "@/lib/waqi/helpers";
 
 export const dynamic = "force-dynamic";
 

@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/Button";
-import { categoryTone, formatAqiValue, formatRecordedAt } from "@/lib/utils/utils";
+import { categoryTone, formatAqiValue, formatRecordedAt } from "@/lib/waqi/helpers";
 
 export type StationRow = {
   id: string;
