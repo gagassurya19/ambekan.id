@@ -2,14 +2,19 @@ import "dotenv/config";
 import { DataSource } from "@prisma/client";
 import { prisma } from "../lib/prisma"; 
 
-import { categoryFromAqi } from "../lib/waqi/helpers";
+const categoryFromAqi = (aqi: number): string => {
+  if (aqi <= 50) return "bagus";
+  if (aqi <= 100) return "sedang";
+  if (aqi <= 200) return "tidak sehat";
+  return "sangat tidak sehat";
+}
 
-const DEMO_DAYS = 30;
+const DEMO_DAYS = 90;
 
 async function main() {
   // 1. Bersihkan data lama
-  await prisma.aqiRecord.deleteMany();
-  await prisma.syncLog.deleteMany();
+  // await prisma.aqiRecord.deleteMany();
+  // await prisma.syncLog.deleteMany();
 
   // 2. Pastikan ada Station (Data Snapshot)
   let stations = await prisma.station.findMany();

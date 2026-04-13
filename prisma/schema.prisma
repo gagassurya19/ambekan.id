@@ -6,20 +6,14 @@ datasource db {
   provider = "postgresql"
 }
 
-enum DataSource {
-  API
-  MANUAL
-}
-
 model Station {
-  id         String     @id @default(uuid())
-  stationUid Int        @unique @map("station_uid")
-  name       String     @db.VarChar(255)
+  id         String      @id @default(uuid())
+  stationUid Int         @unique @map("station_uid")
+  name       String      @db.VarChar(255)
   latitude   Float
   longitude  Float
-  source     DataSource @default(API)
-  lastSyncAt DateTime   @default(now()) @map("last_sync_at")
-
+  source     DataSource  @default(API)
+  lastSyncAt DateTime    @default(now()) @map("last_sync_at")
   aqiRecords AqiRecord[]
 
   @@map("stations")
@@ -30,9 +24,8 @@ model AqiRecord {
   aqiValue   Int      @map("aqi_value")
   category   String   @db.VarChar(50)
   recordedAt DateTime @map("recorded_at")
-
-  stationId String  @map("station_id")
-  station   Station @relation(fields: [stationId], references: [id], onDelete: Cascade)
+  stationId  String   @map("station_id")
+  station    Station  @relation(fields: [stationId], references: [id], onDelete: Cascade)
 
   @@index([recordedAt])
   @@index([stationId])
@@ -44,6 +37,12 @@ model SyncLog {
   status     String   @db.VarChar(20)
   dataCount  Int      @map("data_count")
   executedAt DateTime @default(now()) @map("executed_at")
+  err        String?  @db.Text @map("err")
 
   @@map("sync_logs")
+}
+
+enum DataSource {
+  API
+  MANUAL
 }
