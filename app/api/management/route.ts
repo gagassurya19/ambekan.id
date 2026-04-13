@@ -36,7 +36,7 @@ export async function GET(request: NextRequest) {
     const offset = (page - 1) * pageSize;
     const keyword = q ? `%${q}%` : "";
 
-    let orderBy = Prisma.sql`s.name ASC`;
+    let orderBy = Prisma.sql`s.name ${sortDir === "desc" ? Prisma.sql`DESC` : Prisma.sql`ASC`}`;
     if (sortBy === "stationUid") orderBy = Prisma.sql`s.station_uid ${sortDir === "desc" ? Prisma.sql`DESC` : Prisma.sql`ASC`}`;
     if (sortBy === "aqiValue") orderBy = Prisma.sql`COALESCE(r.aqi_value, -2147483648) ${sortDir === "desc" ? Prisma.sql`DESC` : Prisma.sql`ASC`}`;
     if (sortBy === "category") orderBy = Prisma.sql`COALESCE(r.category, '') ${sortDir === "desc" ? Prisma.sql`DESC` : Prisma.sql`ASC`}`;
